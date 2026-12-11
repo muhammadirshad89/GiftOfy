@@ -10,7 +10,7 @@ const pick = (keys, all) => [...keys.map((k) => [META_BY_KEY[k].short, `/${k}`])
 const OCCASIONS = pick(['birthday-wishes', 'anniversary-wishes', 'wedding-wishes', 'eid-wishes', 'new-year-wishes', 'graduation-wishes', 'thank-you-messages', 'mothers-day-wishes'], ['All occasions', '/wishes']);
 const PEOPLE = pick(['wishes-for-mother', 'wishes-for-father', 'wishes-for-husband', 'wishes-for-wife', 'wishes-for-boyfriend', 'wishes-for-girlfriend', 'wishes-for-sister', 'wishes-for-brother']);
 const GUIDES = pick(['guides/how-to-write-a-heartfelt-message', 'guides/how-to-create-personalized-digital-wishes', 'guides/how-to-send-digital-birthday-greetings', 'guides/digital-gifts-vs-greeting-cards', 'guides/how-to-share-a-digital-greeting'], ['All guides', '/guides']);
-const COMPANY = pick(['about', 'how-it-works', 'faq', 'blog', 'editorial-policy', 'contact', 'privacy', 'terms']);
+const COMPANY = pick(['about', 'how-it-works', 'faq', 'editorial-policy', 'contact', 'privacy', 'terms']);
 
 const LinkList = ({ title, items }) => (
   <nav aria-label={title}>

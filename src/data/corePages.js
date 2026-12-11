@@ -259,6 +259,7 @@ export const CORE_BODIES = {
           '**Supabase** hosts the database where wishes and replies are stored and handles administrator sign-in.',
           '**Google Fonts** supplies the Manrope typeface. Your browser requests the font from Google’s servers, so Google receives your IP address and standard request data.',
           '**Google AdSense** is the advertising service that GiftOfy has applied to use. Its script is loaded on the site. See section 9.',
+          '**Chatzy** provides an AI chat assistant widget loaded from its own servers. If you use the chat, what you type is processed by that provider under its own policies. Please do not enter sensitive information in it.',
           '**WhatsApp and Facebook** are involved only if you choose to use the share buttons, which open those services with a prefilled message containing the wish link.',
         ]],
       ]],

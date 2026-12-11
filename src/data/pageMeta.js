@@ -5,7 +5,7 @@
 import { CONTENT_UPDATED, SITE_LAUNCHED } from './siteConfig.js';
 
 const NEW = CONTENT_UPDATED;
-// group: core | tool | hub | blog | legal | occasion | recipient | guide
+// group: core | hub | legal | occasion | recipient | guide
 const row = (group, path, h1, title, desc, extra = {}) => ({
   group, path, key: path === '/' ? '' : path.slice(1), h1, title, desc, short: extra.short || h1,
   occ: extra.occ, created: extra.created || SITE_LAUNCHED, updated: extra.updated || CONTENT_UPDATED,
@@ -21,8 +21,6 @@ const CORE = [
     'Browse GiftOfy’s library of wishes and messages by occasion and by recipient: birthdays, weddings, Eid, thank-yous, and wishes for mothers, fathers, partners and friends.', { short: 'All occasions' }),
   row('hub', '/guides', 'Guides to Digital Wishes and Greetings', 'Guides to Digital Wishes & Greetings',
     'Practical guides on writing heartfelt messages, sending digital greetings, planning online surprises and choosing between digital wishes and paper cards.', { short: 'Guides' }),
-  row('blog', '/blog', 'GiftOfy Blog', 'GiftOfy Blog: Wish Ideas and Writing Advice',
-    'Articles with ideas, examples and practical advice for writing birthday, wedding, Eid and thank-you messages, and for making digital greetings feel personal.', { short: 'Blog' }),
   row('core', '/how-it-works', 'How GiftOfy Works', 'How GiftOfy Works: Create, Share, Reveal, Reply',
     'See exactly how a GiftOfy wish works: choose an occasion and design, personalize the message, share a link, and let the recipient tap to reveal it and reply.', { short: 'How it works' }),
   row('core', '/faq', 'Frequently Asked Questions', 'GiftOfy FAQ: Pricing, Privacy, Sharing & Replies',

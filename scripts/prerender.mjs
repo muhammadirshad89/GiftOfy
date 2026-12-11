@@ -20,8 +20,7 @@ let render;
 try { render = await (await import('./prerender-lib.mjs')).loadRenderer(root); }
 catch (e) { fail(`could not bundle or load the renderer: ${e.message}\nIf this mentions "esbuild", run "npm ci" (esbuild is installed with Vite).`); }
 const { PAGE_META } = await import(pathToFileURL(path.join(root, 'src/data/pageMeta.js')).href);
-const { seoForPath, ROBOTS_NOINDEX } = await import(pathToFileURL(path.join(root, 'src/seo/routes.js')).href);
-const { ARTICLE_MARKER, LIST_MARKER, TEMPLATE_SLUG } = await import(pathToFileURL(path.join(root, 'src/blog/constants.js')).href);
+const { seoForPath } = await import(pathToFileURL(path.join(root, 'src/seo/routes.js')).href);
 const { applySeo } = await import(pathToFileURL(path.join(root, 'src/seo/applySeo.js')).href);
 const { buildSitemapXml } = await import(pathToFileURL(path.join(root, 'src/seo/sitemap.js')).href);
 const { SITE_URL } = await import(pathToFileURL(path.join(root, 'src/data/siteConfig.js')).href);
@@ -37,7 +36,6 @@ for (const page of PAGE_META) {
   const body = await render(page.path);
   if ((body.match(/<h1[ >]/g) || []).length !== 1) fail(`${page.path} rendered ${(body.match(/<h1[ >]/g) || []).length} <h1> elements (expected exactly 1).`);
   if (/Oops! This page could not be found/.test(body)) fail(`${page.path} rendered the not-found page: its route is missing from src/App.jsx.`);
-  if (page.path === '/blog' && !body.includes(LIST_MARKER)) fail('/blog rendered without its list placeholder; middleware could not inject the posts.');
   let html = shell.replace(MOUNT, () => `<div id="root" data-prerendered="1">${body}</div>`);
   html = applySeo(html, seo, `${SITE_URL}${seo.canonicalPath}`, { ogType: ARTICLE.has(page.group) ? 'article' : undefined });
   const file = path.join(dist, '_pre', page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`);
@@ -45,17 +43,5 @@ for (const page of PAGE_META) {
   fs.writeFileSync(file, html);
   n += 1;
 }
-
-// Blog article TEMPLATE: the page chrome (header, footer, the empty article region) rendered with a placeholder where
-// middleware.js injects the article for /blog/:slug. It is never indexed (/_pre/* is noindex in vercel.json) and is not in
-// the sitemap. Posts themselves are NOT pre-rendered: they are created at any time and the build never needs the database.
-{
-  const body = await render(`/blog/${TEMPLATE_SLUG}`);
-  if (!body.includes(ARTICLE_MARKER)) fail('the blog article template rendered without its placeholder; middleware could not inject articles.');
-  if (/<h1[ >]/.test(body)) fail('the blog article template contains an <h1>; the article\'s own <h1> must come from the injected region.');
-  let html = shell.replace(MOUNT, () => `<div id="root" data-prerendered="1">${body}</div>`);
-  html = applySeo(html, { ...seoForPath('/blog'), robots: ROBOTS_NOINDEX }, `${SITE_URL}/blog`);
-  fs.writeFileSync(path.join(dist, '_pre', '_blog-article.html'), html);
-}
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), buildSitemapXml());
-console.log(`[prerender] wrote ${n} pre-rendered pages + the blog article template to dist/_pre and dist/sitemap.xml (${PAGE_META.length} URLs).`);
+console.log(`[prerender] wrote ${n} pre-rendered pages to dist/_pre and dist/sitemap.xml (${PAGE_META.length} URLs).`);

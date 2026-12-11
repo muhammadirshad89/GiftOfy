@@ -59,7 +59,7 @@ export default function AdminDashboardPage() {
 
   return (
     <section className="wrap adm">
-      <div className="adh"><h1 className="h2">Admin dashboard</h1><div className="row"><Button to="/admin/blog" variant="ghost" size="sm">Blog management</Button><Button variant="ghost" size="sm" onClick={() => signOut()}>Log out</Button></div></div>
+      <div className="adh"><h1 className="h2">Admin dashboard</h1><Button variant="ghost" size="sm" onClick={() => signOut()}>Log out</Button></div>
       <div className="ast">
         {[['Total wishes', (rows || []).length], ['Published', count('published')], ['Hidden', count('hidden')], ['Deleted', count('deleted')]].map(([l, n]) => <div key={l}><b>{rows ? n : '–'}</b>{l}</div>)}
       </div>

@@ -64,13 +64,15 @@ describe('advertising and third-party scripts', () => {
     const files = [...walk('src'), ...walk('public').filter((f) => !f.endsWith('.png')), 'index.html', 'middleware.js', 'vercel.json', ...walk('scripts')].filter((f) => !/\.test\./.test(f));
     for (const f of files) expect(read(f), f).not.toMatch(NETWORKS);
   });
-  it('index.html loads exactly one AdSense loader and no Chatzy widget', () => {
+  it('index.html loads exactly one AdSense loader (existing publisher id) and the Chatzy widget script', () => {
     const html = read('index.html');
     expect(html.match(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-6145547842489065/g)).toHaveLength(1);
-    expect(html.toLowerCase()).not.toContain('chatzy');
-    expect(html).not.toContain('chatzy-kb-store');
+    expect(html.match(/<script[^>]*class="chatzy_widget_script"/g)).toHaveLength(1);
+    // Exact original integration (commit f4911b6): stylesheet AND script, byte for byte.
+    expect(html).toContain('<link rel="stylesheet" href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb"/>');
+    expect(html).toContain('<script src="https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c" id="799ad3fb-adac-4333-8225-958d20808016" class="chatzy_widget_script" defer></script>');
     const srcs = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => new URL(m[1], 'https://x.test').hostname);
-    expect(srcs.sort()).toEqual(['pagead2.googlesyndication.com', 'x.test']);
+    expect(srcs.sort()).toEqual(['chatzy-kb-store.s3.amazonaws.com', 'pagead2.googlesyndication.com', 'x.test']);
   });
   it('service-worker stubs are neutral and unregister themselves', () => {
     for (const f of ['public/sw.js', 'public/sww.js']) { const s = read(f); expect(s).toContain('registration.unregister()'); expect(s).not.toMatch(/importScripts|fetch\(/); }

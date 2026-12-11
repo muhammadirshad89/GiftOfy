@@ -129,7 +129,3 @@ Run `supabase/migrations/007_private_reply_links.sql` (purely additive — does 
 - The success screen now shows **"Your reply has been sent ❤️"** with **Copy Private Link** and **Share on WhatsApp** buttons (plus the Web Share API where supported).
 - `/reply/:token` (`src/pages/ReplyPage.jsx`) looks up exactly one reply through `public.get_reply_by_token()`, a narrow `security definer` function — same pattern as `get_wish()`. It returns only `sender_name`, `message`, `reaction`, `created_at`; never a database id, never `wish_short_id`, never a list. Anyone holding the token can view that one reply — no public `SELECT` grant was added to `wish_replies`, and admin access is unchanged.
 - `/reply/:token` is `noindex,nofollow` and is not in the sitemap. Unlike the immersive `/wish/:id` page, it keeps the normal header/footer, since it's meant to read as an ordinary GiftOfy page.
-
-## Blog
-
-An admin-managed blog lives at `/blog` and `/admin/blog`. Setup (two SQL files), deployment, verification and operations are in [`docs/BLOG.md`](docs/BLOG.md).

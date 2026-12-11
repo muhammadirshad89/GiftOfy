@@ -28,10 +28,9 @@ describe('SEO occasion pages', () => {
     expect(screen.getByText(/Wishing you a year as bright/)).toBeTruthy();
     const ctas = [...document.querySelectorAll('main a[href="/create/birthday"]')];
     expect(ctas.length).toBeGreaterThanOrEqual(2); // the top CTA and the bottom CTA both point at the right occasion
-    // The page emits several JSON-LD blocks (BreadcrumbList, Article, FAQPage), so look for the FAQ one among all of them
-    // rather than assuming it is first.
-    const types = [...document.querySelectorAll('script[type="application/ld+json"]')].map((el) => JSON.parse(el.textContent)['@type']);
-    expect(types).toContain('FAQPage');
+    const ld = document.querySelector('script[type="application/ld+json"]');
+    expect(ld).toBeTruthy();
+    expect(JSON.parse(ld.textContent)['@type']).toBe('FAQPage');
   });
   it('an unknown slug is not routed (falls through to 404)', async () => {
     at('/not-a-real-page');

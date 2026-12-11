@@ -17,12 +17,11 @@ function upsert(sel, make, val) {
  * the same registry (src/data/pageMeta.js, src/seo/routes.js), so crawlers that do not run JavaScript see
  * identical values. og:image/twitter:image are sitewide (index.html).
  */
-export default function useSeo({ title, description = DEFAULT_DESC, socialDescription, path, canonical, noindex = false }) {
+export default function useSeo({ title, description = DEFAULT_DESC, socialDescription, path, noindex = false }) {
   useEffect(() => {
     const t = titleize(title, DEFAULT_TITLE);
     const socialDesc = socialDescription || (description === DEFAULT_DESC ? DEFAULT_SOCIAL_DESC : description);
-    // `canonical` (an absolute URL) wins over path, for the rare post whose editor set a canonical override.
-    const url = canonical || (import.meta.env.VITE_SITE_URL || window.location.origin) + (path ?? window.location.pathname);
+    const url = (import.meta.env.VITE_SITE_URL || window.location.origin) + (path ?? window.location.pathname);
     document.title = t;
     upsert('meta[name="description"]', meta('name', 'description'), description);
     upsert('meta[name="robots"]', meta('name', 'robots'), noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX);
@@ -32,5 +31,5 @@ export default function useSeo({ title, description = DEFAULT_DESC, socialDescri
     upsert('meta[property="og:url"]', meta('property', 'og:url'), url);
     upsert('meta[name="twitter:title"]', meta('name', 'twitter:title'), t);
     upsert('meta[name="twitter:description"]', meta('name', 'twitter:description'), socialDesc);
-  }, [title, description, socialDescription, path, canonical, noindex]);
+  }, [title, description, socialDescription, path, noindex]);
 }

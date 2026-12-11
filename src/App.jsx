@@ -16,10 +16,6 @@ const CorePage = lazy(() => import('./pages/CorePage.jsx'));
 const HubPage = lazy(() => import('./pages/HubPage.jsx'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage.jsx'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage.jsx'));
-const BlogListPage = lazy(() => import('./pages/BlogListPage.jsx'));
-const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'));
-const AdminBlogListPage = lazy(() => import('./pages/AdminBlogListPage.jsx'));
-const AdminBlogEditorPage = lazy(() => import('./pages/AdminBlogEditorPage.jsx')); // pulls in the rich-text editor: admin-only chunk
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
 // One route per registry row (src/data/pageMeta.js), so a page can never be linked/sitemapped without
@@ -53,13 +49,8 @@ export default function App() {
             <Route path="/wish/:id" element={<WishPage />} />
             <Route path="/reply/:token" element={<ReplyPage />} />
             {REGISTRY_ROUTES}
-            <Route path="/blog" element={<BlogListPage />} />
-            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin" element={<AdminGate><AdminDashboardPage /></AdminGate>} />
-            <Route path="/admin/blog" element={<AdminGate><AdminBlogListPage /></AdminGate>} />
-            <Route path="/admin/blog/new" element={<AdminGate><AdminBlogEditorPage /></AdminGate>} />
-            <Route path="/admin/blog/:id" element={<AdminGate><AdminBlogEditorPage /></AdminGate>} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
