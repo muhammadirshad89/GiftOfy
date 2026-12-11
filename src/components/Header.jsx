@@ -24,6 +24,7 @@ export default function Header() {
           <Link to="/create">Create a Wish</Link>
           <Link to="/wishes">Wishes &amp; Messages</Link>
           <Link to="/guides">Guides</Link>
+          <Link to="/blog">Blog</Link>
           <Link to="/how-it-works">How It Works</Link>
           <Link to="/about">About</Link>
           <Button to="/create" className="mcta">Create Your Wish ❤️</Button>

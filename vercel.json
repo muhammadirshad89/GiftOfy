@@ -1,6 +1,9 @@
 {
   "redirects": [{ "source": "/:path+/", "destination": "/:path+", "permanent": true }],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/sitemap-blog.xml", "destination": "/api/blog-sitemap" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

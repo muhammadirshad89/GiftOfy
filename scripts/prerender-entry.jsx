@@ -1,8 +1,8 @@
-// Bundled by scripts/prerender.mjs and run in Node. Renders the real <App /> for one URL to an HTML string,
+﻿// Bundled by scripts/prerender.mjs and run in Node. Renders the real <App /> for one URL to an HTML string,
 // waiting for every lazy page chunk, so the output is exactly what a visitor's browser would show after JS loads.
 import { PassThrough } from 'node:stream';
 import ReactDOMServer from 'react-dom/server';
-import * as RouterServer from 'react-router-dom/server';
+import * as RouterServer from 'react-router-dom';
 import App from '../src/App.jsx';
 
 export function render(url) {
@@ -17,3 +17,4 @@ export function render(url) {
     );
   });
 }
+

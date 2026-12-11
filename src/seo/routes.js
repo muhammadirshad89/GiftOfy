@@ -32,7 +32,8 @@ export function seoForPath(pathname) {
   }
   if (/^\/wish\/[^/]+$/.test(pathname)) return priv('A special wish for you');
   if (/^\/reply\/[^/]+$/.test(pathname)) return priv('A reply to your wish');
-  if (pathname === '/admin' || pathname === '/admin/login') return priv('Admin');
+  // Private admin screens: 200 + noindex (not a 404, they are real pages). Only these exact areas; any other /admin/... stays a 404.
+  if (pathname === '/admin' || pathname === '/admin/login' || pathname === '/admin/blog' || pathname.startsWith('/admin/blog/')) return priv('Admin');
   return { ...priv('Not found'), status: 404, kind: 'notfound' };
 }
 
